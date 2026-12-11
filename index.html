@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevGear — Mini E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>DevGear<em>.</em></h1>
+      </div>
+
+      <div class="nav-controls">
+        <div class="filter-pills" id="category-filters">
+          <button class="pill active" data-category="all">All</button>
+          <button class="pill" data-category="hardware">Hardware</button>
+          <button class="pill" data-category="desk">Desk Setup</button>
+          <button class="pill" data-category="audio">Audio</button>
+        </div>
+
+        <button id="open-cart-btn" class="cart-trigger" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Product Catalog -->
+  <main class="container">
+    <section class="hero-banner">
+      <span class="eyebrow">Curated Developer Essentials</span>
+      <h2>Minimal gear built for deep focus.</h2>
+      <p>Select items to add to your cart, adjust quantities, and preview your order summary.</p>
+    </section>
+
+    <section class="product-grid" id="product-grid"></section>
+  </main>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="checkout-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Your Cart & Checkout Preview</h3>
+        <button id="close-modal-btn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <!-- Order Summary & Checkout Form -->
+      <div id="checkout-footer" class="modal-footer">
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Tax (8%)</span>
+            <span id="tax-amount">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="total-amount">$0.00</span>
+          </div>
+        </div>
+
+        <button id="place-order-btn" class="checkout-btn">Confirm Order Preview</button>
+      </div>
+
+      <!-- Order Confirmation State -->
+      <div id="order-success" class="order-success hidden">
+        <div class="success-icon">✓</div>
+        <h4>Order Preview Confirmed</h4>
+        <p id="order-receipt-text"></p>
+        <button id="continue-shopping-btn" class="checkout-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
